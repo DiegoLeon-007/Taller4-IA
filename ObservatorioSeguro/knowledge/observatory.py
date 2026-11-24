@@ -33,5 +33,61 @@ def build_rules():
       la conjunción; las variables de la regla se interpretan universalmente.
     """
     # TODO: Add your code here
-    raise NotImplementedError
+    return (
+        Rule(
+            'R1',
+            'Un técnico es competente para una tarea si está asignado a ella, '
+            'la tarea requiere una especialidad y él está habilitado en esa especialidad.',
+            (
+                atom('Asignado', '?t', '?p'),
+                atom('Requiere', '?t', '?e'),
+                atom('Habilitado', '?p', '?e'),
+            ),
+            atom('Competente', '?p', '?t'),
+        ),
+        Rule(
+            'R2',
+            'Una tarea está preparada en una franja si está en una zona con aislamiento '
+            'confirmado y ausencia de alerta confirmada para esa misma franja.',
+            (
+                atom('EnZona', '?t', '?z'),
+                atom('AislamientoConfirmado', '?z', '?f'),
+                atom('SinAlertaConfirmada', '?z', '?f'),
+            ),
+            atom('Preparada', '?t', '?f'),
+        ),
+        Rule(
+            'R3',
+            'Se autoriza una tarea si está programada en esa franja, su técnico asignado '
+            'está disponible y es competente para ella, y la tarea está preparada.',
+            (
+                atom('Programada', '?t', '?f'),
+                atom('Asignado', '?t', '?p'),
+                atom('Disponible', '?p', '?f'),
+                atom('Competente', '?p', '?t'),
+                atom('Preparada', '?t', '?f'),
+            ),
+            atom('Autorizada', '?t', '?f'),
+        ),
+        Rule(
+            'R4',
+            'Se bloquea una tarea programada si su zona tiene una alerta en esa franja.',
+            (
+                atom('Programada', '?t', '?f'),
+                atom('EnZona', '?t', '?z'),
+                atom('Alerta', '?z', '?f'),
+            ),
+            atom('Bloqueada', '?t', '?f'),
+        ),
+        Rule(
+            'R5',
+            'Se bloquea una tarea programada si el aislamiento de su zona falló en esa franja.',
+            (
+                atom('Programada', '?t', '?f'),
+                atom('EnZona', '?t', '?z'),
+                atom('AislamientoFallido', '?z', '?f'),
+            ),
+            atom('Bloqueada', '?t', '?f'),
+        ),
+    )
     # FIN DEL BLOQUE DEL ESTUDIANTE
