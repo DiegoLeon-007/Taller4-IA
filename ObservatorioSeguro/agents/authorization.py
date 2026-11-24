@@ -15,9 +15,16 @@ def select_action(facts, task, slot):
     - atom('Bloqueada', task, slot) construye el hecho que puede buscar en facts.
     """
     # TODO: Add your code here
-    if atom('Bloqueada', task, slot) in facts:
+
+    # armamos los hechos que vamos a buscar en la lista de hechos derivados
+    hecho_bloqueada = atom('Bloqueada', task, slot)
+    hecho_autorizada = atom('Autorizada', task, slot)
+
+    # el bloqueo tiene prioridad sobre la autorización
+    if hecho_bloqueada in facts:
         return 'suspender'
-    if atom('Autorizada', task, slot) in facts:
+    elif hecho_autorizada in facts:
         return 'autorizar'
-    return 'solicitar_verificacion'
+    else:
+        return 'solicitar_verificacion'
     # FIN DEL BLOQUE DEL ESTUDIANTE
